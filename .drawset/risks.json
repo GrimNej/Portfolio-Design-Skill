@@ -1,0 +1,33 @@
+[
+  {
+    "id": "R-1",
+    "severity": "medium",
+    "title": "The portrait cut-out can fail on hard edges",
+    "mitigation": "The skill asks for a human look at the result and can take a transparent PNG with --no-cutout instead.",
+    "components": [
+      "photos"
+    ],
+    "provenance": "inferred"
+  },
+  {
+    "id": "R-2",
+    "severity": "medium",
+    "title": "Text can collide or overflow on unusual screen sizes",
+    "mitigation": "The overlap and overflow gates run at 23 screen sizes and fail the build.",
+    "components": [
+      "qa"
+    ],
+    "provenance": "inferred"
+  },
+  {
+    "id": "R-3",
+    "severity": "low",
+    "title": "A template change can break a hand-tuned effect",
+    "mitigation": "The hover gate catches the known regressions and the template files are never edited per person.",
+    "components": [
+      "template",
+      "qa"
+    ],
+    "provenance": "inferred"
+  }
+]

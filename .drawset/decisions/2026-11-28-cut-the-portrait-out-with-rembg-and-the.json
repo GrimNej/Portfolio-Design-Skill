@@ -1,0 +1,35 @@
+{
+  "id": "D-03",
+  "area": "Tooling",
+  "title": "Cut the portrait out with rembg and the BiRefNet model",
+  "chose": "rembg with BiRefNet portrait matting, run locally",
+  "over": [
+    {
+      "name": "Masking the photo by hand in an image editor",
+      "why": "It does not scale to every person who uses the skill."
+    },
+    {
+      "name": "A hosted background removal service",
+      "why": "It would upload the person's photo to a third party."
+    }
+  ],
+  "because": "The cut-out has to sit inside a particle field, and keeping the photo local respects the promise that it stays theirs.",
+  "tradeoff": "The first run downloads a model of about 1 GB and the cut-out still needs a human eye.",
+  "reversibility": "medium",
+  "status": "accepted",
+  "provenance": "inferred",
+  "date": "2026-11-28",
+  "by": "Drawset adoption",
+  "components": [
+    "photos"
+  ],
+  "refs": [
+    "skills/portfolio-design/scripts/prepare_photos.py"
+  ],
+  "confidence": "high",
+  "inferredFrom": [
+    "skills/portfolio-design/scripts/prepare_photos.py header",
+    "README.md 'Built with' table"
+  ],
+  "needsConfirm": true
+}

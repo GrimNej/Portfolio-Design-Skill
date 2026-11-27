@@ -1,0 +1,22 @@
+[
+  {
+    "id": "Q-1",
+    "question": "Why GitHub Pages as the default host instead of Netlify or Vercel?",
+    "context": "The deploy guide says GitHub Pages is the default because the archive already talks to GitHub and it is free, but it does not say why the others were ruled out.",
+    "options": [
+      "Free and already on GitHub",
+      "Custom domain without a paid tier",
+      "Other"
+    ]
+  },
+  {
+    "id": "Q-2",
+    "question": "Should the design ever be restyled per person, or is it always the same?",
+    "context": "The skill says the design is the product and asks for confirmation before a structural change, but no record says who made that call.",
+    "options": [
+      "Keep it fixed always",
+      "Allow themes and mascot only",
+      "Allow structural changes on request"
+    ]
+  }
+]

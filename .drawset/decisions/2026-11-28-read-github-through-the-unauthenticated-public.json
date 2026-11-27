@@ -1,0 +1,33 @@
+{
+  "id": "D-02",
+  "area": "Security",
+  "title": "Read GitHub through the unauthenticated public API",
+  "chose": "No token, public endpoints only",
+  "over": [
+    {
+      "name": "Authenticated GitHub API with a personal access token",
+      "why": "It would raise the rate limit and could list private repositories."
+    }
+  ],
+  "because": "A token could leak private repositories onto a public page, so the skill never holds one.",
+  "tradeoff": "The API rate limit is low, so the built site keeps a saved snapshot as a fallback.",
+  "reversibility": "easy",
+  "status": "accepted",
+  "provenance": "inferred",
+  "date": "2026-11-28",
+  "by": "Drawset adoption",
+  "components": [
+    "github",
+    "privacy"
+  ],
+  "refs": [
+    "skills/portfolio-design/scripts/discover_github.mjs",
+    "skills/portfolio-design/scripts/snapshot_github.mjs"
+  ],
+  "confidence": "high",
+  "inferredFrom": [
+    "README.md 'Privacy'",
+    "skills/portfolio-design/scripts/snapshot_github.mjs header comment"
+  ],
+  "needsConfirm": true
+}

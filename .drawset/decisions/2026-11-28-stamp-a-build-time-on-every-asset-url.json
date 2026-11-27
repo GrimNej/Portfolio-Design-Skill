@@ -1,0 +1,31 @@
+{
+  "id": "D-05",
+  "area": "Frontend",
+  "title": "Stamp a build time on every asset URL",
+  "chose": "A ?v=<build time> query string on each asset",
+  "over": [
+    {
+      "name": "Filenames with a hash",
+      "why": "It changes the paths in the config and the deploy guide for no extra gain on a static host."
+    }
+  ],
+  "because": "Browsers and CDNs fetch fresh files after a deploy without a manual cache purge.",
+  "tradeoff": "The URLs change on every build, so the built folder has to be published whole.",
+  "reversibility": "easy",
+  "status": "accepted",
+  "provenance": "inferred",
+  "date": "2026-11-28",
+  "by": "Drawset adoption",
+  "components": [
+    "build"
+  ],
+  "refs": [
+    "skills/portfolio-design/scripts/build.mjs"
+  ],
+  "confidence": "high",
+  "inferredFrom": [
+    "skills/portfolio-design/SKILL.md 'Changing things later'",
+    "skills/portfolio-design/reference/quality-gates.md 'Stale assets after a deploy'"
+  ],
+  "needsConfirm": true
+}

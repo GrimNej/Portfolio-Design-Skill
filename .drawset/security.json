@@ -1,0 +1,48 @@
+{
+  "summary": "",
+  "items": [
+    {
+      "id": "S-1",
+      "title": "Only public GitHub data is read",
+      "detail": "Both GitHub scripts call the unauthenticated API on purpose, so private repositories can never reach the page.",
+      "status": "ok",
+      "components": [
+        "github",
+        "privacy"
+      ],
+      "provenance": "inferred"
+    },
+    {
+      "id": "S-2",
+      "title": "Nothing is published without a clear yes",
+      "detail": "The skill asks before it creates a repo, pushes, enables Pages or changes DNS.",
+      "status": "ok",
+      "components": [
+        "deploy",
+        "privacy"
+      ],
+      "provenance": "inferred"
+    },
+    {
+      "id": "S-3",
+      "title": "The person's photos stay on their machine",
+      "detail": "Photos are worked on as copies inside the project folder and are never uploaded anywhere except the approved site.",
+      "status": "ok",
+      "components": [
+        "photos"
+      ],
+      "provenance": "inferred"
+    },
+    {
+      "id": "S-4",
+      "title": "The public API rate limit is low",
+      "detail": "Unauthenticated GitHub calls are limited, so the built site ships a saved snapshot as a fallback.",
+      "status": "watch",
+      "components": [
+        "github",
+        "site"
+      ],
+      "provenance": "inferred"
+    }
+  ]
+}

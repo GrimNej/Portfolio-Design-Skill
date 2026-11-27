@@ -1,0 +1,50 @@
+[
+  {
+    "id": "c-nodeps",
+    "claim": "The build has no dependencies and runs on Node 18 alone",
+    "file": "skills/portfolio-design/scripts/build.mjs",
+    "anchor": "No dependencies: Node 18+ only.",
+    "components": [
+      "build"
+    ]
+  },
+  {
+    "id": "c-private",
+    "claim": "Private repositories can never end up in the published file",
+    "file": "skills/portfolio-design/scripts/snapshot_github.mjs",
+    "anchor": "can never end up in the published file",
+    "components": [
+      "github",
+      "privacy"
+    ]
+  },
+  {
+    "id": "c-curl",
+    "claim": "The email address in the contact ring is wrapped so Cloudflare leaves it alone",
+    "file": "skills/portfolio-design/scripts/build.mjs",
+    "anchor": "orb-path",
+    "components": [
+      "privacy",
+      "deploy"
+    ]
+  },
+  {
+    "id": "c-preload",
+    "claim": "The preloader waits for the portrait so the hero never shows half-built",
+    "file": "skills/portfolio-design/template/assets/js/main.js",
+    "anchor": "waitForReady",
+    "components": [
+      "template",
+      "site"
+    ]
+  },
+  {
+    "id": "c-qafail",
+    "claim": "A failed quality gate fails the build with exit code 1",
+    "file": "skills/portfolio-design/scripts/qa/run_all.py",
+    "anchor": "The exit code is 1 when anything failed.",
+    "components": [
+      "qa"
+    ]
+  }
+]

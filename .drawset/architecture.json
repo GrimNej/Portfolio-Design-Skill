@@ -1,0 +1,460 @@
+{
+  "components": [
+    {
+      "id": "skill",
+      "place": [
+        1,
+        1
+      ],
+      "label": "The interview",
+      "sublabel": "Claude Code skill",
+      "type": "frontend",
+      "does": "Asks the person ten short rounds of questions about their work, photos, links and tools, and writes every answer into one config file. Anything they would rather not write, it drafts for them in their own words and shows them first.",
+      "files": [
+        "skills/portfolio-design/SKILL.md",
+        "skills/portfolio-design/reference/interview.md"
+      ],
+      "inside": [
+        {
+          "id": "skill-rounds",
+          "label": "Interview script",
+          "does": "Says what to ask in each of the ten rounds and which answers are buttons.",
+          "files": [
+            "skills/portfolio-design/reference/interview.md"
+          ]
+        },
+        {
+          "id": "skill-copy",
+          "label": "Copy rules",
+          "does": "Sets the voice, the length limits and the words to avoid for every line of text on the site.",
+          "files": [
+            "skills/portfolio-design/reference/copywriting.md"
+          ]
+        },
+        {
+          "id": "skill-schema",
+          "label": "Config reference",
+          "does": "Lists every field of the config file and what it accepts.",
+          "files": [
+            "skills/portfolio-design/reference/config-schema.md"
+          ]
+        },
+        {
+          "id": "skill-workflow",
+          "label": "The workflow",
+          "does": "Holds the whole order of work from checking the toolchain to deploying, and the ground rules behind it.",
+          "files": [
+            "skills/portfolio-design/SKILL.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config",
+      "place": [
+        1,
+        2
+      ],
+      "label": "Portfolio config",
+      "sublabel": "portfolio.json",
+      "type": "database",
+      "does": "Holds everything about the person: their name, projects, tools, links, theme and mascot. It is the only file that gets edited after the first build.",
+      "files": [
+        "skills/portfolio-design/examples/portfolio.example.json",
+        "skills/portfolio-design/reference/config-schema.md"
+      ],
+      "inside": [
+        {
+          "id": "config-example",
+          "label": "Worked example",
+          "does": "A complete filled-in config for a fictional person, so the build can be tried without an interview.",
+          "files": [
+            "skills/portfolio-design/examples/portfolio.example.json"
+          ]
+        },
+        {
+          "id": "config-fields",
+          "label": "Field reference",
+          "does": "Describes every field of the config and the shape it must have.",
+          "files": [
+            "skills/portfolio-design/reference/config-schema.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "photos",
+      "place": [
+        2,
+        2
+      ],
+      "label": "Photo prep",
+      "sublabel": "rembg with BiRefNet",
+      "type": "backend",
+      "does": "Cuts the portrait out of its background and squares up the About photo. The person's originals stay on their own machine.",
+      "files": [
+        "skills/portfolio-design/scripts/prepare_photos.py"
+      ],
+      "inside": [
+        {
+          "id": "photos-cutout",
+          "label": "Portrait cut-out",
+          "does": "Removes the background with BiRefNet, fills the holes matting leaves in dark clothing, and crops to the figure.",
+          "files": [
+            "skills/portfolio-design/scripts/prepare_photos.py"
+          ]
+        },
+        {
+          "id": "photos-about",
+          "label": "About photo",
+          "does": "Crops the second photo to a square around the face and can turn it black and white.",
+          "files": [
+            "skills/portfolio-design/scripts/prepare_photos.py"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github",
+      "place": [
+        2,
+        6
+      ],
+      "label": "GitHub mining",
+      "sublabel": "Public REST API only",
+      "type": "external",
+      "does": "Finds the person's public repositories and reads their READMEs for taglines, banners and live links. It never uses a token, so private repositories cannot appear on the page.",
+      "files": [
+        "skills/portfolio-design/scripts/discover_github.mjs",
+        "skills/portfolio-design/scripts/snapshot_github.mjs"
+      ],
+      "inside": [
+        {
+          "id": "github-discover",
+          "label": "Repo discovery",
+          "does": "Lists the public repos with their description, language and stars, and pulls the tagline and banner from each README.",
+          "files": [
+            "skills/portfolio-design/scripts/discover_github.mjs"
+          ]
+        },
+        {
+          "id": "github-snapshot",
+          "label": "Archive snapshot",
+          "does": "Saves the public repo list into the built site so the archive still works when the API is unreachable or rate limited.",
+          "files": [
+            "skills/portfolio-design/scripts/snapshot_github.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "place": [
+        1,
+        3
+      ],
+      "label": "Site builder",
+      "sublabel": "build.mjs on Node 18",
+      "type": "backend",
+      "does": "Turns the config into a complete static site: themed CSS, an icon sprite, a favicon, the share card, SEO tags, a sitemap and a 404 page. Every asset URL carries a build stamp so browsers pick up changes.",
+      "files": [
+        "skills/portfolio-design/scripts/build.mjs",
+        "skills/portfolio-design/scripts/render_images.py"
+      ],
+      "inside": [
+        {
+          "id": "build-generator",
+          "label": "Site generator",
+          "does": "Copies the template, themes it with the person's colours, writes the page and the SEO files, and copies their images in.",
+          "files": [
+            "skills/portfolio-design/scripts/build.mjs"
+          ]
+        },
+        {
+          "id": "build-share",
+          "label": "Share card",
+          "does": "Renders the social preview image and the touch icon from small HTML files the build leaves behind.",
+          "files": [
+            "skills/portfolio-design/scripts/render_images.py"
+          ]
+        },
+        {
+          "id": "build-assets",
+          "label": "Icon sprite",
+          "does": "Compiles the tool logos into one SVG sprite per site and falls back to text for an unknown logo.",
+          "files": [
+            "skills/portfolio-design/data/simple-icons.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "template",
+      "place": [
+        2,
+        3
+      ],
+      "label": "Site template",
+      "sublabel": "Vanilla ES modules",
+      "type": "frontend",
+      "does": "Holds the look and the behaviour of every scene: the WebGL particle galaxy, the ASCII lens over the portrait, the reactive name, the custom cursor, the ball pit and the chatty ghost.",
+      "files": [
+        "skills/portfolio-design/template/assets/"
+      ],
+      "inside": [
+        {
+          "id": "tpl-css",
+          "label": "Stylesheet",
+          "does": "One hand-tuned stylesheet that sets the near-black palette, the type scale and every theme preset.",
+          "files": [
+            "skills/portfolio-design/template/assets/css/main.css"
+          ]
+        },
+        {
+          "id": "tpl-field",
+          "label": "Particle galaxy",
+          "does": "Draws the WebGL2 particle field behind the page and morphs it between four formations as the visitor scrolls.",
+          "files": [
+            "skills/portfolio-design/template/assets/js/field.js"
+          ]
+        },
+        {
+          "id": "tpl-portrait",
+          "label": "Portrait lens",
+          "does": "Materialises the portrait from ASCII characters and opens a lens under the pointer that reads the face as characters.",
+          "files": [
+            "skills/portfolio-design/template/assets/js/portrait.js"
+          ]
+        },
+        {
+          "id": "tpl-pit",
+          "label": "Ball pit",
+          "does": "Runs a small physics engine that drops each tool in as a ball you can grab, throw and bounce.",
+          "files": [
+            "skills/portfolio-design/template/assets/js/pit.js"
+          ]
+        },
+        {
+          "id": "tpl-mascot",
+          "label": "Mascot chat",
+          "does": "Gives the ghost its answers to quick questions, its reactions to your throws and its naps when you leave.",
+          "files": [
+            "skills/portfolio-design/template/assets/js/mascot.js"
+          ]
+        },
+        {
+          "id": "tpl-name",
+          "label": "Name and cursor",
+          "does": "Swells each letter of the name under the pointer and draws the custom cursor dot and ring.",
+          "files": [
+            "skills/portfolio-design/template/assets/js/name.js",
+            "skills/portfolio-design/template/assets/js/cursor.js"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "site",
+      "place": [
+        1,
+        4
+      ],
+      "label": "The built site",
+      "sublabel": "Static output folder",
+      "type": "frontend",
+      "does": "The finished one-page portfolio a visitor sees: hero, about, four kinds of work, projects, a live repo archive, the tool pit, process, contact and the mascot.",
+      "files": [
+        "skills/portfolio-design/template/assets/js/main.js"
+      ]
+    },
+    {
+      "id": "preview",
+      "place": [
+        2,
+        4
+      ],
+      "label": "Local preview",
+      "sublabel": "serve.py",
+      "type": "backend",
+      "does": "Serves the built site on the person's machine with no-cache headers and a real 404 page, so a rebuild shows up on reload.",
+      "files": [
+        "skills/portfolio-design/scripts/serve.py"
+      ],
+      "inside": [
+        {
+          "id": "preview-server",
+          "label": "Preview server",
+          "does": "Runs the ten checks over the live page and prints PASS, WARN or FAIL for each one.",
+          "files": [
+            "skills/portfolio-design/scripts/serve.py"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "place": [
+        1,
+        5
+      ],
+      "label": "Browser QA",
+      "sublabel": "Playwright and axe-core",
+      "type": "backend",
+      "does": "Drives a real Chromium through the built site and fails the build on JavaScript errors, sideways overflow, overlapping text, broken hovers, a mute mascot or accessibility problems. It also saves a screenshot of every screen.",
+      "files": [
+        "skills/portfolio-design/scripts/qa/run_all.py",
+        "skills/portfolio-design/reference/quality-gates.md"
+      ],
+      "inside": [
+        {
+          "id": "qa-gates",
+          "label": "Quality gates",
+          "does": "Runs the ten checks over the live page and prints PASS, WARN or FAIL for each one.",
+          "files": [
+            "skills/portfolio-design/scripts/qa/run_all.py"
+          ]
+        },
+        {
+          "id": "qa-list",
+          "label": "Gate list",
+          "does": "Explains what each check proves and the usual fix when it fails.",
+          "files": [
+            "skills/portfolio-design/reference/quality-gates.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "place": [
+        0,
+        1
+      ],
+      "label": "Privacy guard",
+      "sublabel": "Public data only",
+      "type": "security",
+      "does": "Keeps private data out of the page and keeps the site unpublished until the person says so. It also stops Cloudflare from rewriting the email in the contact ring.",
+      "files": [
+        "skills/portfolio-design/scripts/build.mjs",
+        "skills/portfolio-design/scripts/snapshot_github.mjs"
+      ]
+    },
+    {
+      "id": "deploy",
+      "place": [
+        1,
+        6
+      ],
+      "label": "GitHub Pages deploy",
+      "sublabel": "Custom domain, Cloudflare",
+      "type": "cloud",
+      "does": "Puts the site online under the person's own domain, one approved step at a time. Only after the deploy does the live check run.",
+      "files": [
+        "skills/portfolio-design/reference/deploy.md"
+      ],
+      "inside": [
+        {
+          "id": "deploy-guide",
+          "label": "Deploy guide",
+          "does": "Covers the two GitHub Pages setups, the domain and DNS steps, and the Cloudflare settings that break the contact ring.",
+          "files": [
+            "skills/portfolio-design/reference/deploy.md"
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "c-skill-config",
+      "from": "skill",
+      "to": "config",
+      "label": "portfolio.json",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-config-build",
+      "from": "config",
+      "to": "build",
+      "label": "build.mjs",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-build-site",
+      "from": "build",
+      "to": "site",
+      "label": "static site",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-site-qa",
+      "from": "site",
+      "to": "qa",
+      "label": "browser checks",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-qa-deploy",
+      "from": "qa",
+      "to": "deploy",
+      "label": "after approval",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-photos-build",
+      "from": "photos",
+      "to": "build",
+      "label": "cut-out image",
+      "variant": "dashed"
+    },
+    {
+      "id": "c-template-build",
+      "from": "template",
+      "to": "build",
+      "label": "copy and theme",
+      "variant": "dashed"
+    },
+    {
+      "id": "c-build-preview",
+      "from": "build",
+      "to": "preview",
+      "label": "serve site",
+      "variant": "dashed"
+    },
+    {
+      "id": "c-github-skill",
+      "from": "github",
+      "to": "skill",
+      "label": "public repos",
+      "variant": "dashed"
+    },
+    {
+      "id": "c-github-site",
+      "from": "github",
+      "to": "site",
+      "label": "live archive",
+      "variant": "dashed"
+    },
+    {
+      "id": "c-privacy-github",
+      "from": "privacy",
+      "to": "github",
+      "label": "public API only",
+      "variant": "security"
+    },
+    {
+      "id": "c-privacy-deploy",
+      "from": "privacy",
+      "to": "deploy",
+      "label": "yes before publish",
+      "variant": "security"
+    },
+    {
+      "id": "c-privacy-skill",
+      "from": "privacy",
+      "to": "skill",
+      "label": "ground rules",
+      "variant": "security"
+    }
+  ]
+}

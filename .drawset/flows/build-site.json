@@ -1,0 +1,104 @@
+{
+  "id": "build-site",
+  "title": "Build a portfolio",
+  "summary": "From the first question to a site that passes every check.",
+  "participants": [
+    {
+      "id": "skill",
+      "label": "The interview",
+      "type": "frontend"
+    },
+    {
+      "id": "github",
+      "label": "GitHub mining",
+      "type": "external"
+    },
+    {
+      "id": "photos",
+      "label": "Photo prep",
+      "type": "backend"
+    },
+    {
+      "id": "config",
+      "label": "Portfolio config",
+      "type": "database"
+    },
+    {
+      "id": "build",
+      "label": "Site builder",
+      "type": "backend"
+    },
+    {
+      "id": "site",
+      "label": "The built site",
+      "type": "frontend"
+    },
+    {
+      "id": "preview",
+      "label": "Local preview",
+      "type": "backend"
+    },
+    {
+      "id": "qa",
+      "label": "Browser QA",
+      "type": "backend"
+    }
+  ],
+  "phases": [
+    {
+      "label": "Collect",
+      "steps": [
+        {
+          "from": "skill",
+          "to": "config",
+          "label": "ask ten rounds"
+        },
+        {
+          "from": "github",
+          "to": "skill",
+          "label": "public repos"
+        },
+        {
+          "from": "photos",
+          "to": "config",
+          "label": "cut-out"
+        }
+      ]
+    },
+    {
+      "label": "Generate",
+      "steps": [
+        {
+          "from": "config",
+          "to": "build",
+          "label": "build.mjs"
+        },
+        {
+          "from": "build",
+          "to": "site",
+          "label": "static files"
+        },
+        {
+          "from": "build",
+          "to": "preview",
+          "label": "serve site"
+        }
+      ]
+    },
+    {
+      "label": "Prove",
+      "steps": [
+        {
+          "from": "preview",
+          "to": "qa",
+          "label": "open the page"
+        },
+        {
+          "from": "qa",
+          "to": "skill",
+          "label": "fix and rebuild"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "D-01",
+  "area": "Tooling",
+  "title": "Ship the site as plain files with no framework and no bundler",
+  "chose": "Vanilla ES modules and one hand-tuned stylesheet",
+  "over": [
+    {
+      "name": "Next.js or React with a bundler",
+      "why": "It adds a build chain and a dependency tree for a page that has no shared state between views."
+    }
+  ],
+  "because": "The site is one page with no framework need, and plain files work on any static host.",
+  "tradeoff": "Every effect has to be written by hand, including the physics and the shaders.",
+  "reversibility": "hard",
+  "status": "accepted",
+  "provenance": "inferred",
+  "date": "2026-11-28",
+  "by": "Drawset adoption",
+  "components": [
+    "build",
+    "template"
+  ],
+  "refs": [
+    "skills/portfolio-design/scripts/build.mjs",
+    "skills/portfolio-design/template/assets/js/main.js"
+  ],
+  "confidence": "high",
+  "inferredFrom": [
+    "README.md 'Built with' table",
+    "skills/portfolio-design/SKILL.md 'Ground rules'"
+  ],
+  "needsConfirm": true
+}

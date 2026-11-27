@@ -1,0 +1,32 @@
+{
+  "id": "D-06",
+  "area": "Infra",
+  "title": "Write the email in markers Cloudflare will not rewrite",
+  "chose": "Wrap the email markup in <!--email_off--> comments",
+  "over": [
+    {
+      "name": "Let Cloudflare obfuscate the email address",
+      "why": "It rewrites the SVG textPath inside the contact ring and breaks the ring in every browser."
+    }
+  ],
+  "because": "The contact ring is one SVG textPath, and the obfuscation script replaces its contents.",
+  "tradeoff": "The email sits in the page source, which the README accepts because the address is public anyway.",
+  "reversibility": "easy",
+  "status": "accepted",
+  "provenance": "inferred",
+  "date": "2026-11-28",
+  "by": "Drawset adoption",
+  "components": [
+    "privacy",
+    "deploy"
+  ],
+  "refs": [
+    "skills/portfolio-design/scripts/build.mjs",
+    "skills/portfolio-design/reference/deploy.md"
+  ],
+  "confidence": "high",
+  "inferredFrom": [
+    "skills/portfolio-design/reference/quality-gates.md 'Known traps'"
+  ],
+  "needsConfirm": true
+}

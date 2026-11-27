@@ -1,0 +1,20 @@
+{
+  "drawset": 1,
+  "project": {
+    "id": "portfolio-design-skill",
+    "name": "Portfolio-Design-Skill",
+    "tagline": "A one-page personal portfolio with a particle galaxy, an animated name and a chatty ghost.",
+    "summary": "This is a Claude Code skill that interviews a person and builds them a finished portfolio site in one fixed design. It writes the answers into one portfolio.json, mines their public GitHub repos, cuts the portrait out, and generates a static site with a particle galaxy, an ASCII lens, a ball pit and a chatty ghost. A real browser then runs ten quality gates over it.",
+    "drawsetSince": "2026-11-28"
+  },
+  "settings": {
+    "brief": true,
+    "nudge": {
+      "enabled": true,
+      "threshold": 4
+    },
+    "build": {
+      "browserCheck": "on-demand"
+    }
+  }
+}

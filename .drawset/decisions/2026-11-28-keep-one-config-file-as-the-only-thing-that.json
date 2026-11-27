@@ -1,0 +1,32 @@
+{
+  "id": "D-04",
+  "area": "Process",
+  "title": "Keep one config file as the only thing that gets edited",
+  "chose": "portfolio.json is the single source of truth",
+  "over": [
+    {
+      "name": "Editing the generated HTML by hand after the build",
+      "why": "The next build would overwrite every change."
+    }
+  ],
+  "because": "Rebuilding has to be safe, so later changes go into the config and the site is generated again.",
+  "tradeoff": "A change the config cannot express needs a template change.",
+  "reversibility": "easy",
+  "status": "accepted",
+  "provenance": "inferred",
+  "date": "2026-11-28",
+  "by": "Drawset adoption",
+  "components": [
+    "config",
+    "build"
+  ],
+  "refs": [
+    "skills/portfolio-design/examples/portfolio.example.json"
+  ],
+  "confidence": "high",
+  "inferredFrom": [
+    "skills/portfolio-design/SKILL.md 'Changing things later'",
+    "skills/portfolio-design/SKILL.md 'Review with the person'"
+  ],
+  "needsConfirm": true
+}
