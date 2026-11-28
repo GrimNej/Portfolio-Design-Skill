@@ -1,4 +1,4 @@
-Drawset brief, Portfolio-Design-Skill (built 00:28, e2da7d3). A one-page personal portfolio with a particle galaxy, an animated name and a chatty ghost.
+Drawset brief, Portfolio-Design-Skill (built 00:28, ea9853c). A one-page personal portfolio with a particle galaxy, an animated name and a chatty ghost.
 Parts: skill, config, photos, github, build, template, site, preview, qa, privacy, deploy. Main flow: build a portfolio.
 Open question Q-1: why GitHub Pages as the default host instead of Netlify or Vercel? (1 more open)
 Inferred, not confirmed yet: D-06, D-05, D-04, D-03, D-02, D-01.
